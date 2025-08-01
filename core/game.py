@@ -4,7 +4,8 @@ from .scene import Scene
 class Game:
     def __init__(self, width, height, title="Jump'n'Run"):
         pygame.init()
-        self.screen = pygame.display.set_mode((width, height))
+        flags = pygame.SCALED | pygame.DOUBLEBUF   # <— neu
+        self.screen = pygame.display.set_mode((width, height), flags)
         pygame.display.set_caption(title)
         self.clock = pygame.time.Clock()
         self.scenes: list[Scene] = []
